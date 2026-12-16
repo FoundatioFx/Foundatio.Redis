@@ -74,4 +74,28 @@ public class RedisJobQueueTests : JobQueueTestsBase, IAsyncLifetime
         await base.DisposeAsync();
         _logger.LogDebug("Disposing");
     }
+
+    [Fact]
+    public override Task RunAsync_WithTraceParent_ContinuesProducerTraceAsync()
+    {
+        return base.RunAsync_WithTraceParent_ContinuesProducerTraceAsync();
+    }
+
+    [Fact]
+    public override Task RunAsync_WithLegacyCorrelationIdOnly_ContinuesTraceAsync()
+    {
+        return base.RunAsync_WithLegacyCorrelationIdOnly_ContinuesTraceAsync();
+    }
+
+    [Fact]
+    public override Task RunAsync_WithInvalidCorrelationId_StartsNewRootAsync()
+    {
+        return base.RunAsync_WithInvalidCorrelationId_StartsNewRootAsync();
+    }
+
+    [Fact]
+    public override Task RunAsync_WithTraceParent_LinksDequeueActivityAsync()
+    {
+        return base.RunAsync_WithTraceParent_LinksDequeueActivityAsync();
+    }
 }
