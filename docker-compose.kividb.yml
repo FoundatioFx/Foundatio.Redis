@@ -1,0 +1,18 @@
+services:
+  kividb:
+    image: kividb/kividb:v1.3.0-full
+    command: ["--port", "6379", "--protected-mode", "no"]
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ["CMD", "kividb", "--ping", "--ping-port", "6379"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  ready:
+    image: andrewlock/wait-for-dependencies
+    command: kividb:6379
+    depends_on:
+      kividb:
+        condition: service_healthy
