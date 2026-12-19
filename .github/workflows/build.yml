@@ -21,14 +21,9 @@ jobs:
       id-token: write
       packages: write
     steps:
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: 10.0.x
       - uses: FoundatioFx/Foundatio/.github/actions/nuget-publish@main
         with:
           user: ${{ secrets.NUGET_USER }}
           artifact-id: ${{ needs.build.outputs.nuget-artifact-id }}
           package-ids: Foundatio.Redis
-          mirror-org: foundatiofx
-          feedz-feed: foundatio/foundatio
           feedz-key: ${{ secrets.FEEDZ_KEY }}
