@@ -71,9 +71,9 @@ public class RedisJobQueueTests : JobQueueTestsBase, IAsyncLifetime
     }
 
     [Fact]
-    public override Task RunAsync_WithInvalidCorrelationId_StartsNewRootAsync()
+    public override Task RunAsync_WithInvalidTraceParent_StartsNewRootAsync()
     {
-        return base.RunAsync_WithInvalidCorrelationId_StartsNewRootAsync();
+        return base.RunAsync_WithInvalidTraceParent_StartsNewRootAsync();
     }
 
     [Fact]
