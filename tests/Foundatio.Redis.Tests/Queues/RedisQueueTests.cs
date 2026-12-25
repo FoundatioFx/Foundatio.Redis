@@ -1026,6 +1026,42 @@ while ((((tonumber(redis.call(""time"")[1]) - now))) < {DELAY_TIME_SEC}) do end"
         return base.QueueEntry_GetValue_ReturnsUntypedValueAsync();
     }
 
+    [Fact]
+    public override Task EnqueueAsync_WithActiveActivity_WritesTraceParentPropertyAsync()
+    {
+        return base.EnqueueAsync_WithActiveActivity_WritesTraceParentPropertyAsync();
+    }
+
+    [Fact]
+    public override Task EnqueueAsync_WithListener_CreatesProducerActivityAsync()
+    {
+        return base.EnqueueAsync_WithListener_CreatesProducerActivityAsync();
+    }
+
+    [Fact]
+    public override Task EnqueueAsync_WithActiveActivity_SetsCorrelationIdToTraceParentAsync()
+    {
+        return base.EnqueueAsync_WithActiveActivity_SetsCorrelationIdToTraceParentAsync();
+    }
+
+    [Fact]
+    public override Task EnqueueAsync_WithUniqueId_TagsSingleMessageIdAsync()
+    {
+        return base.EnqueueAsync_WithUniqueId_TagsSingleMessageIdAsync();
+    }
+
+    [Fact]
+    public override Task DequeueAsync_WithTraceContext_RoundTripsTraceKeysAsync()
+    {
+        return base.DequeueAsync_WithTraceContext_RoundTripsTraceKeysAsync();
+    }
+
+    [Fact]
+    public override Task AbandonAsync_WithTraceContext_RetryKeepsTraceContextAsync()
+    {
+        return base.AbandonAsync_WithTraceContext_RetryKeepsTraceContextAsync();
+    }
+
     private record Command1(int Id);
     private record Command2(int Id);
 
