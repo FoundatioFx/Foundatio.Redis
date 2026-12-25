@@ -1026,20 +1026,6 @@ while ((((tonumber(redis.call(""time"")[1]) - now))) < {DELAY_TIME_SEC}) do end"
         return base.QueueEntry_GetValue_ReturnsUntypedValueAsync();
     }
 
-    private record Command1(int Id);
-    private record Command2(int Id);
-
-    public override async ValueTask InitializeAsync()
-    {
-        await base.InitializeAsync();
-        _logger.LogDebug("Initializing");
-        var muxer = SharedConnection.GetMuxer(Log);
-        if (muxer is null)
-            return;
-
-        await muxer.FlushAllAsync();
-    }
-
     [Fact]
     public override Task EnqueueAsync_WithActiveActivity_WritesTraceParentPropertyAsync()
     {
@@ -1069,4 +1055,19 @@ while ((((tonumber(redis.call(""time"")[1]) - now))) < {DELAY_TIME_SEC}) do end"
     {
         return base.AbandonAsync_WithTraceContext_RetryKeepsTraceContextAsync();
     }
+
+    private record Command1(int Id);
+    private record Command2(int Id);
+
+    public override async ValueTask InitializeAsync()
+    {
+        await base.InitializeAsync();
+        _logger.LogDebug("Initializing");
+        var muxer = SharedConnection.GetMuxer(Log);
+        if (muxer is null)
+            return;
+
+        await muxer.FlushAllAsync();
+    }
+
 }

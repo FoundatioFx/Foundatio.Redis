@@ -58,23 +58,6 @@ public class RedisJobQueueTests : JobQueueTestsBase, IAsyncLifetime
         return base.GetQueueEntryLockAsync_WhenLockThrows_AbandonsQueueEntry();
     }
 
-    public override async ValueTask InitializeAsync()
-    {
-        await base.InitializeAsync();
-        _logger.LogDebug("Initializing");
-        var muxer = SharedConnection.GetMuxer(Log);
-        if (muxer is null)
-            return;
-
-        await muxer.FlushAllAsync();
-    }
-
-    public override async ValueTask DisposeAsync()
-    {
-        await base.DisposeAsync();
-        _logger.LogDebug("Disposing");
-    }
-
     [Fact]
     public override Task RunAsync_WithTraceParent_ContinuesProducerTraceAsync()
     {
@@ -97,5 +80,22 @@ public class RedisJobQueueTests : JobQueueTestsBase, IAsyncLifetime
     public override Task RunAsync_WithTraceParent_LinksDequeueActivityAsync()
     {
         return base.RunAsync_WithTraceParent_LinksDequeueActivityAsync();
+    }
+
+    public override async ValueTask InitializeAsync()
+    {
+        await base.InitializeAsync();
+        _logger.LogDebug("Initializing");
+        var muxer = SharedConnection.GetMuxer(Log);
+        if (muxer is null)
+            return;
+
+        await muxer.FlushAllAsync();
+    }
+
+    public override async ValueTask DisposeAsync()
+    {
+        await base.DisposeAsync();
+        _logger.LogDebug("Disposing");
     }
 }
