@@ -40,6 +40,12 @@ public class ScopedRedisHybridCacheClientTests : HybridCacheClientTestBase, IAsy
     }
 
     [Fact]
+    public override Task AddAsync_WithConcurrentAcquireAndRelease_OnlyOneOwnerAtATime()
+    {
+        return base.AddAsync_WithConcurrentAcquireAndRelease_OnlyOneOwnerAtATime();
+    }
+
+    [Fact]
     public override Task AddAsync_WithConcurrentRequests_OnlyOneSucceeds()
     {
         return base.AddAsync_WithConcurrentRequests_OnlyOneSucceeds();
@@ -195,6 +201,12 @@ public class ScopedRedisHybridCacheClientTests : HybridCacheClientTestBase, IAsy
     }
 
     [Fact]
+    public override Task IncrementAsync_WithConcurrentRequests_DoesNotLoseUpdates()
+    {
+        return base.IncrementAsync_WithConcurrentRequests_DoesNotLoseUpdates();
+    }
+
+    [Fact]
     public override Task IncrementAsync_WithExpiration_SetsExpirationCorrectly()
     {
         return base.IncrementAsync_WithExpiration_SetsExpirationCorrectly();
@@ -222,6 +234,12 @@ public class ScopedRedisHybridCacheClientTests : HybridCacheClientTestBase, IAsy
     public override Task IncrementAsync_WithMultipleInstances_InvalidatesOtherClientLocalCache()
     {
         return base.IncrementAsync_WithMultipleInstances_InvalidatesOtherClientLocalCache();
+    }
+
+    [Fact]
+    public override Task ListAddAsync_WithConcurrentRequests_DoesNotLoseValues()
+    {
+        return base.ListAddAsync_WithConcurrentRequests_DoesNotLoseValues();
     }
 
     [Fact]
@@ -655,6 +673,12 @@ public class ScopedRedisHybridCacheClientTests : HybridCacheClientTestBase, IAsy
     }
 
     [Fact]
+    public override Task SetIfHigherAsync_WithConcurrentRequests_DifferencesSumToMaximum()
+    {
+        return base.SetIfHigherAsync_WithConcurrentRequests_DifferencesSumToMaximum();
+    }
+
+    [Fact]
     public override Task SetIfHigherAsync_WithDateTime_UpdatesWhenHigher()
     {
         return base.SetIfHigherAsync_WithDateTime_UpdatesWhenHigher();
@@ -670,6 +694,12 @@ public class ScopedRedisHybridCacheClientTests : HybridCacheClientTestBase, IAsy
     public override Task SetIfHigherAsync_WithExpiration_SetsExpirationCorrectly()
     {
         return base.SetIfHigherAsync_WithExpiration_SetsExpirationCorrectly();
+    }
+
+    [Fact]
+    public override Task SetIfLowerAsync_WithConcurrentRequests_DifferencesSumToDecrease()
+    {
+        return base.SetIfLowerAsync_WithConcurrentRequests_DifferencesSumToDecrease();
     }
 
     [Fact]
