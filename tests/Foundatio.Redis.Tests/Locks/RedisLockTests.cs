@@ -169,6 +169,12 @@ public class RedisLockTests : LockTestBase, IDisposable, IAsyncLifetime
         return base.RenewAsync_AfterRelease_ThrowsLockExceptionAndDoesNotRecreateLock();
     }
 
+    [Fact]
+    public override Task RenewAsync_WhenOneOfMultipleLocksReplaced_ThrowsLockExceptionAndPreservesCurrentOwner()
+    {
+        return base.RenewAsync_WhenOneOfMultipleLocksReplaced_ThrowsLockExceptionAndPreservesCurrentOwner();
+    }
+
     [Theory]
     [InlineData(-1)]
     [InlineData(0)]
@@ -190,6 +196,14 @@ public class RedisLockTests : LockTestBase, IDisposable, IAsyncLifetime
     public override Task RenewAsync_WithReplacedOwner_ThrowsLockExceptionAndPreservesCurrentOwner(bool scoped)
     {
         return base.RenewAsync_WithReplacedOwner_ThrowsLockExceptionAndPreservesCurrentOwner(scoped);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public override Task TryAcquireAsync_WhenMultipleResourcesShareSuffix_ReleasesAcquiredLocksAndReturnsNull(bool scoped)
+    {
+        return base.TryAcquireAsync_WhenMultipleResourcesShareSuffix_ReleasesAcquiredLocksAndReturnsNull(scoped);
     }
 
     [Fact]
