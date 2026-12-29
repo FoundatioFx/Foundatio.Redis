@@ -634,6 +634,7 @@ public sealed class RedisCacheClient : ICacheClient, IHaveSerializer
                 int count = await SetAllInternalAsync(slotGroup.ToArray(), expiresIn).AnyContext();
                 Interlocked.Add(ref successCount, count);
             }
+
             return successCount;
         }
 
