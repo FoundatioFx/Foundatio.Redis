@@ -58,10 +58,19 @@ unmet_conditions() {
 }
 
 deadline=$((SECONDS + timeout_seconds))
+declare -A last_result
 while true; do
     pending=()
     for node in "${nodes[@]}"; do
+        # Slow nodes can use up the time in the middle of a pass, so do not start another node after the deadline.
+        # A node that is not checked again reports its last result.
+        if ((SECONDS >= deadline)); then
+            pending+=("$node was not checked again before the deadline, last result: ${last_result[$node]:-never checked}")
+            continue
+        fi
+
         unmet=$(unmet_conditions "$node" | paste -sd ',' -)
+        last_result[$node]=${unmet:-ready}
         [[ -n $unmet ]] && pending+=("$node is waiting for: ${unmet//,/, }")
     done
 
