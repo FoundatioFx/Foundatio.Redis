@@ -105,7 +105,7 @@ services:
       start_period: 10s
 
   ready:
-    image: andrewlock/wait-for-dependencies
+    image: bitnamilegacy/redis-cluster:8.2.1
     depends_on:
       redis-node-0:
         condition: service_healthy
@@ -119,6 +119,9 @@ services:
         condition: service_healthy
       redis-node-5:
         condition: service_healthy
+    volumes:
+      - ./build/wait-for-redis-cluster.sh:/wait-for-redis-cluster.sh:ro
+    entrypoint: ["bash", "/wait-for-redis-cluster.sh"]
     command: >
       redis-node-0:7000
       redis-node-1:7001
