@@ -185,6 +185,7 @@ public class RedisMessageBus : MessageBusBase<RedisMessageBusOptions>
                 {
                     _logger.LogError(ex, "Error unsubscribing from topic {Topic}: {Message}", _options.Topic, ex.Message);
                 }
+
                 _channelMessageQueue = null;
             }
 

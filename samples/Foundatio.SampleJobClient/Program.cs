@@ -96,6 +96,7 @@ public class Program
                 {
                     Thread.Sleep(250);
                 }
+
                 var key = Console.ReadKey(true).Key;
 
                 HandleKey(key);

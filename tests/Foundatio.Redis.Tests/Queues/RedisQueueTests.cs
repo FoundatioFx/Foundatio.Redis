@@ -792,6 +792,7 @@ while ((((tonumber(redis.call(""time"")[1]) - now))) < {DELAY_TIME_SEC}) do end"
                 Data = "Hello"
             });
         }
+
         Assert.Equal(workItemCount, (await queue.GetQueueStatsAsync()).Queued);
 
         int work = 0;
@@ -809,6 +810,7 @@ while ((((tonumber(redis.call(""time"")[1]) - now))) < {DELAY_TIME_SEC}) do end"
             work++;
             workItem = await queue.DequeueAsync(TimeSpan.FromMilliseconds(100));
         }
+
         sw.Stop();
         _logger.LogTrace("Work Items: {Count} Time: {Elapsed:g}", work, sw.Elapsed);
 
@@ -842,6 +844,7 @@ while ((((tonumber(redis.call(""time"")[1]) - now))) < {DELAY_TIME_SEC}) do end"
                 Data = "Hello"
             });
         }
+
         Assert.Equal(workItemCount, (await queue.GetQueueStatsAsync()).Queued);
 
         var workItem = await queue.DequeueAsync(TimeSpan.Zero);
@@ -856,6 +859,7 @@ while ((((tonumber(redis.call(""time"")[1]) - now))) < {DELAY_TIME_SEC}) do end"
 
             workItem = await queue.DequeueAsync(TimeSpan.Zero);
         }
+
         sw.Stop();
         _logger.LogTrace("Work Items: {Count} Time: {Elapsed:g}", work, sw.Elapsed);
 
@@ -889,6 +893,7 @@ while ((((tonumber(redis.call(""time"")[1]) - now))) < {DELAY_TIME_SEC}) do end"
                 Data = "Hello"
             });
         }
+
         Assert.Equal(workItemCount, (await queue.GetQueueStatsAsync()).Queued);
 
         var countdown = new AsyncCountdownEvent(workItemCount);
